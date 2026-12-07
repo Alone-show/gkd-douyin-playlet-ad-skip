@@ -1,0 +1,48 @@
+{
+  // 抖音短剧：广告读秒结束、出现「上滑继续观看短剧」提示后自动上滑到下一集
+  id: 20261207,
+  name: '抖音短剧广告自动跳过',
+  version: 1,
+  author: 'Alone-show',
+  updateUrl:
+    'https://raw.githubusercontent.com/Alone-show/gkd-douyin-playlet-ad-skip/main/gkd.json5',
+  checkUpdateUrl:
+    'https://raw.githubusercontent.com/Alone-show/gkd-douyin-playlet-ad-skip/main/gkd.version.json5',
+  supportUri: 'https://github.com/Alone-show/gkd-douyin-playlet-ad-skip/issues',
+  apps: [
+    {
+      id: 'com.ss.android.ugc.aweme',
+      name: '抖音',
+      groups: [
+        {
+          key: 41,
+          name: '短剧广告结束后自动[上滑]下一集',
+          desc: '短剧广告出现[上滑继续观看短剧]提示后自动上滑, 无需手动划到下一集',
+          fastQuery: true,
+          activityIds: '.playlet.videodetail.PlayletVideoPlayActivity',
+          actionCd: 1500, // 防止同一段广告连滑两次
+          actionDelay: 200, // 等提示条渲染完成
+          rules: [
+            {
+              key: 1,
+              name: '①[上滑继续观看短剧]',
+              matches:
+                '[text="上滑继续观看短剧" || text="上滑继续看短剧"][visibleToUser=true]',
+              swipeArg: {
+                start: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.7',
+                },
+                end: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.3',
+                },
+                duration: 200,
+              },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
