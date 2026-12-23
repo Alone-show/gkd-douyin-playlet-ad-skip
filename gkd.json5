@@ -1,8 +1,8 @@
 {
-  // 抖音短剧：广告读秒结束、出现「上滑继续观看短剧」提示后自动上滑到下一集
+  // 抖音短剧/合集：广告读秒结束、出现「上滑/下滑继续观看」提示后自动滑动到下一集
   id: 20261207,
   name: '抖音短剧广告自动跳过',
-  version: 1,
+  version: 2,
   author: 'Alone-show',
   updateUrl:
     'https://raw.githubusercontent.com/Alone-show/gkd-douyin-playlet-ad-skip/main/gkd.json5',
@@ -16,8 +16,8 @@
       groups: [
         {
           key: 41,
-          name: '短剧广告结束后自动[上滑]下一集',
-          desc: '短剧广告出现[上滑继续观看短剧]提示后自动上滑, 无需手动划到下一集',
+          name: '短剧/合集广告结束后自动滑动下一集',
+          desc: '短剧或合集广告出现[上滑/下滑继续观看短剧/合集]提示后自动朝对应方向滑动, 无需手动划到下一集',
           fastQuery: true,
           activityIds: '.playlet.videodetail.PlayletVideoPlayActivity',
           actionCd: 1500, // 防止同一段广告连滑两次
@@ -25,9 +25,9 @@
           rules: [
             {
               key: 1,
-              name: '①[上滑继续观看短剧]',
+              name: '①[上滑继续观看短剧/合集]',
               matches:
-                '[text="上滑继续观看短剧" || text="上滑继续看短剧"][visibleToUser=true]',
+                '[text="上滑继续观看短剧" || text="上滑继续看短剧" || text="上滑继续观看合集" || text="上滑继续看合集"][visibleToUser=true]',
               swipeArg: {
                 start: {
                   x: 'screenWidth/2',
@@ -36,6 +36,23 @@
                 end: {
                   x: 'screenWidth/2',
                   y: 'screenHeight * 0.3',
+                },
+                duration: 200,
+              },
+            },
+            {
+              key: 2,
+              name: '②[下滑继续观看合集/短剧]',
+              matches:
+                '[text="下滑继续观看合集" || text="下滑继续看合集" || text="下滑继续观看短剧" || text="下滑继续看短剧"][visibleToUser=true]',
+              swipeArg: {
+                start: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.3',
+                },
+                end: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.7',
                 },
                 duration: 200,
               },
